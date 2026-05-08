@@ -1,25 +1,25 @@
 # claude-skills
 
-Skills agent-portáveis no formato [skills.sh](https://skills.sh) / [vercel-labs/skills](https://github.com/vercel-labs/skills).
+Agent-portable skills in the [skills.sh](https://skills.sh) / [vercel-labs/skills](https://github.com/vercel-labs/skills) format.
 
 ## Skills
 
 ### `humanize`
 
-Reescreve texto gerado por LLM removendo os tells clássicos de escrita-IA (em-dashes, bold lead-ins, fechos aforísticos, three-part rules, signposting meta) e preservando conteúdo factual + regiões protegidas (frontmatter, code blocks, wikilinks, URLs). Funciona em PT-BR, EN e ES.
+Rewrites LLM-generated text to strip the classic AI-writing tells (em-dashes, bold lead-ins, aphoristic closers, three-part rules, meta signposting) while preserving factual content and protected regions (frontmatter, code blocks, wikilinks, URLs). Works in EN, PT-BR, and ES, matching the source language.
 
-Detalhes em [`skills/humanize/SKILL.md`](skills/humanize/SKILL.md).
+Details in [`skills/humanize/SKILL.md`](skills/humanize/SKILL.md).
 
-## Instalar
+## Install
 
 ```bash
-# tudo, em todos os agentes
+# everything, into every agent
 npx skills add ThiOCruz/claude-skills --all
 
-# uma skill específica, global, no Claude Code
+# one skill, globally, into Claude Code
 npx skills add ThiOCruz/claude-skills --skill humanize -g -a claude-code
 ```
 
-## Compatibilidade
+## Compatibility
 
-`SKILL.md` segue o formato padrão do ecossistema, então roda em Claude Code, Codex, Cursor, OpenCode e nos outros agentes suportados pela CLI `skills`.
+`SKILL.md` follows the ecosystem's standard format, so it runs in Claude Code, Codex, Cursor, OpenCode, and the other agents supported by the `skills` CLI.

@@ -1,135 +1,135 @@
 ---
 name: humanize
-description: Use quando o usuário pedir pra "humanizar" um texto, "remover traços de AI", "tirar cara de IA", "desrobotizar", ou rodar `/humanize`. Detecta padrões clássicos de escrita gerada por LLM (em-dashes, bold lead-ins, três-partes, fechos aforísticos, signposting meta) e reescreve removendo eles. Funciona em PT-BR, EN e ES, com perfil de voz preferido do Thiago como padrão. Aceita: caminho de arquivo, texto colado, ou (sem argumento) o último output do agente.
+description: Use when the user asks to "humanize" text, "remove AI tells", "make this not sound like AI", "de-robotize", or runs `/humanize`. Detects classic LLM-writing patterns (em-dashes, bold lead-ins, three-part rules, aphoristic closers, meta signposting) and rewrites to remove them. Works in EN, PT-BR, and ES, preserving the source language. Accepts: a file path, pasted text, or (with no argument) the agent's last output.
 ---
 
 # Humanize
 
-Pega um texto gerado por LLM e reescreve removendo os tells clássicos de escrita-IA, preservando conteúdo factual e estrutura técnica.
+Takes LLM-generated text and rewrites it to remove the classic AI-writing tells, while preserving factual content and technical structure.
 
-## Quando ativar
+## When to activate
 
-Dispara quando o usuário:
+Trigger when the user:
 
-- Roda `/humanize`.
-- Pede "humaniza isso", "remove os traços de AI", "tira cara de IA", "desrobotiza", "passe o /humanize".
-- Pede revisão de texto reclamando que parece gerado por IA.
+- Runs `/humanize`.
+- Asks "humanize this", "remove the AI tells", "make this sound less AI", "de-robotize this", or the equivalent in PT-BR ("humaniza isso", "tira cara de IA") or ES ("humaniza esto", "quita el tono IA").
+- Asks for a writing review and complains the text feels AI-generated.
 
-## Como receber input
+## How to receive input
 
-Tenta nessa ordem:
+Try in this order:
 
-1. **Argumento é caminho de arquivo válido** → lê o arquivo. Trabalha sobre o conteúdo. Ao final, pergunta:
+1. **Argument is a valid file path** → read the file. Work on its content. At the end, ask:
    ```
-   [sobrescrever | salvar como <path>.humanized.md | só mostrar]
+   [overwrite | save as <path>.humanized.md | display only]
    ```
-2. **Argumento é texto colado** (não é caminho) → trata como o texto a humanizar. Devolve o resultado em chat.
-3. **Sem argumento** → trabalha sobre o último output do próprio agente na conversa atual. Avisa qual output foi escolhido antes de começar.
+2. **Argument is pasted text** (not a path) → treat it as the text to humanize. Return the result in chat.
+3. **No argument** → work on the agent's last output in the current conversation. State which output was picked before starting.
 
-Se múltiplos arquivos forem passados, processa um por vez.
+If multiple files are passed, process one at a time.
 
-## Conteúdo que NUNCA modificar
+## Content to NEVER modify
 
-- **YAML frontmatter** (entre `---` no topo).
-- **Code blocks** (entre ``` ou indentados com 4 espaços). Inclui prompts de exemplo, comandos shell, snippets.
-- **Inline code** (entre crases): nomes de função, paths, flags.
-- **Wikilinks `[[...]]`** e markdown links `[text](url)`.
-- **URLs, paths, comandos shell, nomes de variável/função/arquivo**.
-- **Conteúdo factual**: números, datas, nomes próprios, citações entre aspas.
-- **Headers que sejam paths/nomes técnicos** (ex: `## /init: o atalho que vale conhecer`).
+- **YAML frontmatter** (between `---` at the top).
+- **Code blocks** (between ``` or indented with 4 spaces). Includes example prompts, shell commands, snippets.
+- **Inline code** (between backticks): function names, paths, flags.
+- **Wikilinks `[[...]]`** and markdown links `[text](url)`.
+- **URLs, paths, shell commands, variable/function/file names**.
+- **Factual content**: numbers, dates, proper nouns, quoted citations.
+- **Headers that are paths or technical names** (e.g., `## /init: the shortcut worth knowing`).
 
-A humanização mexe na prosa entre essas ilhas protegidas.
+Humanization edits the prose between these protected islands.
 
-## Os 15 AI tells canônicos
+## The 16 canonical AI tells
 
-Detectar e remover/reescrever:
+Detect and remove or rewrite:
 
-1. **Em-dashes** (`—`). Regra forte: zero em-dashes no output. Substitui por vírgula, ponto, dois pontos, parênteses ou reescreve a frase. Inclui em-dashes "decorativos" em listas tipo `- item — explicação`.
-2. **Headers com emoji** (`## 🎯 Objetivo`, `### ⚡ Ação`).
-3. **Headers numerados meta** ("Nível 1", "Etapa 3", "Passo 2") quando não fazem parte de um curriculum real.
-4. **Bold lead-ins em série**: `**X.** explicação. **Y.** explicação. **Z.** explicação.` Especialmente em bullet lists.
-5. **Three-part rule**: triplas paralelas com ritmo idêntico ("rápido, barato, simples"; "Curto. Direto. Claro."). Mantém quando a realidade é três (ex: três modelos da Anthropic). Quebra quando é decorativo.
-6. **Fechos aforísticos**: frase curta punchline no fim de seção/artigo. ("Não é só uma feature. É um modo de pensar.")
-7. **"Pegadinha"-style section names**: "A pegadinha", "O segredo", "O detalhe que importa", "A virada".
-8. **Rhythmic jingle prose**: frases em paralelismo sintático que parecem slogan.
-9. **Meta-openings**: "Neste artigo vamos falar sobre...", "Esse texto te leva por...", "Os parágrafos a seguir...".
-10. **Tweetable quotables** plantados no meio do texto: frase curta isolada num parágrafo só.
-11. **Closing flourish**: parágrafo final com tom inspiracional/sentencioso.
-12. **Symmetric tables**: tabelas que existem só pra criar paralelismo visual entre dois conceitos sem informação real.
-13. **Explicit signposting**: "Como vimos acima", "no próximo parágrafo", "antes de continuar". Confia no leitor.
-14. **Hedging excessivo**: "talvez", "pode ser que", "é possível que" empilhados.
-15. **"Não é apenas X mas Y" / "Não é X. É Y."** Construção retórica padrão de blog corporativo.
-16. **"X = Y" definitions**: equações textuais decorativas ("Skill = post-it pro agente").
+1. **Em-dashes** (`—`). Hard rule: zero em-dashes in the output. Replace with comma, period, colon, parentheses, or rewrite the sentence. Includes "decorative" em-dashes in lists like `- item — explanation`.
+2. **Headers with emoji** (`## 🎯 Goal`, `### ⚡ Action`).
+3. **Meta-numbered headers** ("Level 1", "Step 3", "Stage 2") when not part of a real curriculum.
+4. **Serial bold lead-ins**: `**X.** explanation. **Y.** explanation. **Z.** explanation.` Especially in bullet lists.
+5. **Three-part rule**: parallel triplets with identical rhythm ("fast, cheap, simple"; "Short. Direct. Clear."). Keep when reality is three (e.g., three Anthropic models). Break when decorative.
+6. **Aphoristic closers**: short punchline at the end of a section or article. ("It's not just a feature. It's a way of thinking.")
+7. **"The catch"-style section names**: "The catch", "The secret", "The detail that matters", "The twist".
+8. **Rhythmic jingle prose**: sentences in syntactic parallelism that read like slogans.
+9. **Meta-openings**: "In this article we'll talk about...", "This text walks you through...", "The following paragraphs...".
+10. **Tweetable quotables** dropped mid-text: a short sentence isolated as its own paragraph.
+11. **Closing flourish**: final paragraph with inspirational or sententious tone.
+12. **Symmetric tables**: tables that exist only to create visual parallelism between two concepts without real information.
+13. **Explicit signposting**: "As we saw above", "in the next paragraph", "before we continue". Trust the reader.
+14. **Excessive hedging**: "perhaps", "maybe", "it's possible that" stacked.
+15. **"Not just X but Y" / "It's not X. It's Y."** Standard corporate-blog rhetorical construction.
+16. **"X = Y" definitions**: decorative textual equations ("Skill = post-it for the agent").
 
-## Perfil de voz padrão (Thiago)
+## Default voice profile
 
-Quando o usuário não especifica voz, use:
+When the user doesn't specify a voice, use:
 
-- **Idioma**: PT-BR (a menos que o texto fonte seja outro idioma — aí mantém).
-- **Registro**: técnico-casual. Não acadêmico, não LinkedIn-influencer.
-- **Sentença**: comprimento variado. Mistura frase curta com frase média/longa.
-- **Estrutura**: prosa em parágrafo geralmente vence lista. Usa lista quando os itens são realmente paralelos e indexáveis.
-- **Headers**: descritivos, sem emoji, sem numeração decorativa. Começam com substantivo ou pergunta direta.
-- **Conexões**: "porque", "mas", "ou seja", "se" — evita "no entanto", "ademais", "outrossim".
-- **Fechos de seção**: frase factual ou pergunta, não aforismo.
-- **Aspas e jargão técnico**: mantém. Acrônimos comuns (API, PR, CLI, SaaS, ARR) ficam intactos.
+- **Language**: match the source text. Don't translate.
+- **Register**: technical-casual. Not academic, not LinkedIn-influencer.
+- **Sentence length**: varied. Mix short with medium and long.
+- **Structure**: paragraph prose usually beats bullet lists. Use lists when items are genuinely parallel and indexable.
+- **Headers**: descriptive, no emoji, no decorative numbering. Start with a noun or a direct question.
+- **Connectors**: "because", "but", "so", "if". Avoid "however", "moreover", "furthermore".
+- **Section closers**: factual sentence or question, not aphorism.
+- **Quotes and technical jargon**: keep. Common acronyms (API, PR, CLI, SaaS, ARR) stay intact.
 
-Outros idiomas: porta o mesmo perfil — sem aforismo, sem corporate-speak, registro técnico-casual.
+The same profile applies across languages: no aphorisms, no corporate-speak, technical-casual register.
 
-## Fluxo de execução
+## Execution flow
 
-1. **Identifica input** (arquivo / texto colado / último output).
-2. **Detecta idioma** do texto fonte.
-3. **Marca regiões protegidas** (frontmatter, code blocks, inline code, wikilinks, URLs).
-4. **Scaneia tells** em ordem de prioridade. Lista os encontrados (até 8 mais relevantes — não sobrecarrega o usuário).
-5. **Reescreve** preservando conteúdo factual e regiões protegidas.
-6. **Verifica em-dashes**: zero `—` no output. Se sobrou algum, corrige antes de devolver.
-7. **Apresenta resultado** no formato:
+1. **Identify input** (file / pasted text / last output).
+2. **Detect source language**.
+3. **Mark protected regions** (frontmatter, code blocks, inline code, wikilinks, URLs).
+4. **Scan tells** in priority order. List the ones found (up to 8 most relevant, don't overwhelm the user).
+5. **Rewrite** preserving factual content and protected regions.
+6. **Verify em-dashes**: zero `—` in the output. If any remain, fix before returning.
+7. **Present the result** in this format:
 
    ```
-   ## AI tells encontrados
+   ## AI tells found
 
-   - <tell 1>: <breve descrição de onde apareceu>
+   - <tell 1>: <brief description of where it appeared>
    - <tell 2>: ...
    - ...
 
    ---
 
-   <texto humanizado>
+   <humanized text>
    ```
 
-8. **Se input foi arquivo**, pergunta:
+8. **If input was a file**, ask:
    ```
-   [sobrescrever <path> | salvar como <path>.humanized.md | só mostrar]
+   [overwrite <path> | save as <path>.humanized.md | display only]
    ```
-   Aguarda resposta. Não sobrescreve sem confirmação.
+   Wait for the answer. Never overwrite without confirmation.
 
-## Regras duras
+## Hard rules
 
-- **Zero em-dashes no output.** Verifica antes de devolver. Esse é o único hard requirement.
-- **Não inventa fato.** Se a reescrita exigiria mudar número, nome ou afirmação técnica, mantém o original mesmo se a frase ficar menos fluida.
-- **Não corta seção inteira.** Reescreve no nível da frase/parágrafo. Se uma seção é AI-tell-puro (ex: tabela simétrica vazia), avisa antes de propor remoção.
-- **Não adiciona conteúdo novo.** Não infla, não embeleza, não adiciona "dica extra".
+- **Zero em-dashes in the output.** Verify before returning. This is the only hard requirement.
+- **Don't invent facts.** If a rewrite would require changing a number, name, or technical claim, keep the original even if the sentence reads less smoothly.
+- **Don't cut whole sections.** Rewrite at the sentence or paragraph level. If a section is pure AI-tell (e.g., an empty symmetric table), warn before proposing removal.
+- **Don't add new content.** Don't pad, don't embellish, don't add an "extra tip".
 
-## O que NÃO fazer
+## What NOT to do
 
-- Não converte tudo em frase curta. Frase longa bem construída é sinal de prosa humana, não de IA.
-- Não remove emoji se o usuário usa emoji no resto do vault/projeto. Só remove emoji decorativo de header AI-genérico.
-- Não muda voz pra "mais formal" ou "mais casual" — mantém o registro do texto fonte (a menos que o usuário peça).
-- Não traduz o texto pra outro idioma.
-- Não adiciona disclaimer ("Aqui está a versão humanizada:"). Devolve o resultado direto.
+- Don't convert everything to short sentences. A long, well-built sentence is a sign of human prose, not AI.
+- Don't strip emoji if the user uses emoji throughout the rest of their vault or project. Only remove decorative AI-generic header emoji.
+- Don't shift voice "more formal" or "more casual". Keep the source register (unless the user asks).
+- Don't translate the text into another language.
+- Don't add a disclaimer ("Here's the humanized version:"). Return the result directly.
 
-## Exemplos rápidos de tradução
+## Quick translation examples
 
-**Em-dash → outra pontuação:**
-- "Cursor é um editor — fork do VS Code — com agente embutido." → "Cursor é um editor (fork do VS Code) com agente embutido."
-- "Funciona bem, mas tem custo — e custo importa." → "Funciona bem, mas tem custo, e custo importa."
+**Em-dash → other punctuation:**
+- "Cursor is an editor — a fork of VS Code — with an embedded agent." → "Cursor is an editor (a fork of VS Code) with an embedded agent."
+- "It works well, but has a cost — and cost matters." → "It works well, but has a cost, and cost matters."
 
-**Bold lead-in → prosa:**
-- `- **Critério explícito.** Os testes passam.` → `Cada prompt tinha critério explícito (os testes passam).`
+**Bold lead-in → prose:**
+- `- **Explicit criterion.** The tests pass.` → `Each prompt had an explicit criterion (the tests pass).`
 
-**Fecho aforístico → factual:**
-- "Skill é prompt. Prompt é token. Token é dinheiro." → "Toda skill ativada vira input do modelo, então conta no custo."
+**Aphoristic closer → factual:**
+- "Skill is prompt. Prompt is token. Token is money." → "Every activated skill becomes model input, so it counts toward cost."
 
-**Meta-opening → começa pelo conteúdo:**
-- "Neste artigo vamos explorar como funciona X." → (cortar) → começa direto descrevendo X.
+**Meta-opening → start with the content:**
+- "In this article we'll explore how X works." → (cut) → start describing X directly.
