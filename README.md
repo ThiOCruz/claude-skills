@@ -1,5 +1,7 @@
 # claude-skills
 
+[![skills.sh](https://skills.sh/b/ThiOCruz/claude-skills)](https://skills.sh/ThiOCruz/claude-skills)
+
 Agent-portable skills in the [skills.sh](https://skills.sh) / [vercel-labs/skills](https://github.com/vercel-labs/skills) format.
 
 ## Skills
