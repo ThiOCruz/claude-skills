@@ -1,9 +1,16 @@
 ---
-name: humanize
-description: Use when the user asks to "humanize" text, "remove AI tells", "make this not sound like AI", "de-robotize", or runs `/humanize`. Detects classic LLM-writing patterns (em-dashes, bold lead-ins, three-part rules, aphoristic closers, meta signposting) and rewrites to remove them. Works in EN, PT-BR, and ES, preserving the source language. Accepts: a file path, pasted text, or (with no argument) the agent's last output.
+name: make-my-text-human
+description: >-
+  Use when the user asks to "humanize" text, "remove AI tells",
+  "make this not sound like AI", "de-robotize", or runs
+  `/make-my-text-human`. Detects classic LLM-writing patterns
+  (em-dashes, bold lead-ins, three-part rules, aphoristic closers,
+  meta signposting) and rewrites to remove them. Works in EN, PT-BR,
+  and ES, preserving the source language. Accepts a file path,
+  pasted text, or (with no argument) the agent's last output.
 ---
 
-# Humanize
+# Make my text human
 
 Takes LLM-generated text and rewrites it to remove the classic AI-writing tells, while preserving factual content and technical structure.
 
@@ -11,7 +18,7 @@ Takes LLM-generated text and rewrites it to remove the classic AI-writing tells,
 
 Trigger when the user:
 
-- Runs `/humanize`.
+- Runs `/make-my-text-human`.
 - Asks "humanize this", "remove the AI tells", "make this sound less AI", "de-robotize this", or the equivalent in PT-BR ("humaniza isso", "tira cara de IA") or ES ("humaniza esto", "quita el tono IA").
 - Asks for a writing review and complains the text feels AI-generated.
 

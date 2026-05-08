@@ -4,11 +4,11 @@ Agent-portable skills in the [skills.sh](https://skills.sh) / [vercel-labs/skill
 
 ## Skills
 
-### `humanize`
+### `make-my-text-human`
 
 Rewrites LLM-generated text to strip the classic AI-writing tells (em-dashes, bold lead-ins, aphoristic closers, three-part rules, meta signposting) while preserving factual content and protected regions (frontmatter, code blocks, wikilinks, URLs). Works in EN, PT-BR, and ES, matching the source language.
 
-Details in [`skills/humanize/SKILL.md`](skills/humanize/SKILL.md).
+Details in [`skills/make-my-text-human/SKILL.md`](skills/make-my-text-human/SKILL.md).
 
 ## Install
 
@@ -17,7 +17,7 @@ Details in [`skills/humanize/SKILL.md`](skills/humanize/SKILL.md).
 npx skills add ThiOCruz/claude-skills --all
 
 # one skill, globally, into Claude Code
-npx skills add ThiOCruz/claude-skills --skill humanize -g -a claude-code
+npx skills add ThiOCruz/claude-skills --skill make-my-text-human -g -a claude-code
 ```
 
 ## Compatibility
