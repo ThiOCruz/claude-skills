@@ -47,7 +47,7 @@ If multiple files are passed, process one at a time.
 
 Humanization edits the prose between these protected islands.
 
-## The 16 canonical AI tells
+## The 17 canonical AI tells
 
 Detect and remove or rewrite:
 
@@ -67,6 +67,7 @@ Detect and remove or rewrite:
 14. **Excessive hedging**: "perhaps", "maybe", "it's possible that" stacked.
 15. **"Not just X but Y" / "It's not X. It's Y."** Standard corporate-blog rhetorical construction.
 16. **"X = Y" definitions**: decorative textual equations ("Skill = post-it for the agent").
+17. **Decorative horizontal rules** (`---`) sitting between every section, especially right next to headers that already break the page. The header is doing the work; the rule is filler. Keep `---` only when the content genuinely shifts topic inside the doc (e.g., separating "implementation notes" from "appendix"). Cut when it just decorates section transitions. Especially loud in Notion and other apps that already render visual section breaks.
 
 ## Default voice profile
 
@@ -140,3 +141,5 @@ The same profile applies across languages: no aphorisms, no corporate-speak, tec
 
 **Meta-opening → start with the content:**
 - "In this article we'll explore how X works." → (cut) → start describing X directly.
+
+**Decorative `---` → cut:** when a horizontal rule sits between a section's last paragraph and the next `##` header, drop the rule. The header already separates the sections.
