@@ -74,16 +74,7 @@ Humanization edits the prose between these protected islands.
 **Before:** "The institute was established in 1989, marking a pivotal moment in the evolution of regional statistics and reflecting a broader movement toward decentralization."
 **After:** "The institute was established in 1989, part of a wider decentralization of administrative functions."
 
-### 2. Name-dropping to prove importance
-
-**Watch for:** lists of famous outlets, follower counts, "featured in national media", "written by a leading expert".
-**Problem:** the list stands in for the actual point. It rarely says what was published or what the person argued.
-**Before:** "Her work has been cited in The New York Times, BBC, Financial Times, and O Globo. She has over 500,000 followers."
-**After:** "Her work has been cited in The New York Times and the BBC."
-
-Keep a citation that carries real content (what was said, where). Don't invent context to justify shortening.
-
-### 3. Shallow analysis with -ing phrases
+### 2. Shallow analysis with -ing phrases
 
 **Watch for:** highlighting..., underscoring..., ensuring..., reflecting..., symbolizing..., contributing to..., fostering..., showcasing...
 **PT-BR:** the gerund tail. "...destacando a importância", "...refletindo o compromisso", "...garantindo maior eficiência", "...consolidando sua posição".
@@ -91,7 +82,7 @@ Keep a citation that carries real content (what was said, where). Don't invent c
 **Before:** "The palette uses blue, green, and gold, resonating with the region's natural beauty and reflecting the community's deep connection to the land."
 **After:** "The palette uses blue, green, and gold, colors meant to evoke local bluebonnets and the Gulf."
 
-### 4. Sales language
+### 3. Sales language
 
 **Watch for:** boasts, vibrant, rich (figurative), nestled, in the heart of, breathtaking, must-visit, stunning, renowned, groundbreaking, commitment to excellence, natural beauty.
 **PT-BR:** aninhada no coração de, de tirar o fôlego, vibrante, rica cultura, imperdível, renomado, referência no setor, compromisso com a excelência, robusto.
@@ -100,7 +91,7 @@ Keep a citation that carries real content (what was said, where). Don't invent c
 **Before:** "Nestled in the breathtaking Serra region, the town stands as a vibrant hub with rich cultural heritage."
 **After:** "The town is in the Serra region."
 
-### 5. Vague sources
+### 4. Vague sources
 
 **Watch for:** experts argue, observers have noted, industry reports show, studies suggest, some critics say, several sources.
 **PT-BR:** especialistas afirmam, estudos apontam, relatórios do setor indicam, muitos acreditam, observadores destacam.
@@ -108,16 +99,9 @@ Keep a citation that carries real content (what was said, where). Don't invent c
 **Problem:** a claim assigned to nobody in particular.
 **Fix:** name the source if the text provides one. Otherwise cut the claim. Never invent a source to fill the slot.
 
-### 6. Formulaic "challenges and outlook" sections
-
-**Watch for:** headers named Challenges, Future Outlook, Legacy, Desafios e perspectivas, Considerações finais. Also "Despite these challenges...".
-**Problem:** a stock section that repeats vague claims instead of adding facts.
-**Before:** "Despite its growth, the city faces challenges typical of urban areas. Despite these challenges, it continues to thrive as an integral part of the region."
-**After:** "The city has recurring traffic congestion and water shortages."
-
 ## Language tells
 
-### 7. Overused AI words
+### 5. Overused AI words
 
 **EN:** delve, crucial, pivotal, key (adj.), landscape (abstract), tapestry, testament, underscore, highlight (verb), showcase, foster, garner, enhance, align with, interplay, intricate, robust, seamless, leverage, holistic, vibrant, valuable, enduring, quietly, additionally.
 **PT-BR:** crucial, fundamental, robusto, mergulhar, aprofundar, panorama, cenário, jornada, ressaltar, destacar, alavancar, otimizar, sinergia, holístico, impactante, transformador, abrangente, vale ressaltar, em suma, no entanto, além disso, dito isso.
@@ -125,25 +109,25 @@ Keep a citation that carries real content (what was said, where). Don't invent c
 **Problem:** these words appear far more often in model output than in most people's writing, and they cluster.
 **Fix:** replace with the plain word. One "crucial" in a page is fine. Four is the tell.
 
-### 8. Avoiding is, are, and has
+### 6. Avoiding is, are, and has
 
 **Watch for:** serves as, stands as, represents, constitutes, features, offers, boasts.
 **PT-BR:** consiste em, configura-se como, apresenta-se como, conta com, dispõe de.
 **Before:** "Gallery 825 serves as the association's exhibition space and boasts over 3,000 square feet."
 **After:** "Gallery 825 is the association's exhibition space. It has about 3,000 square feet."
 
-### 9. "Not just X but Y" and clipped negative endings
+### 7. "Not just X but Y" and clipped negative endings
 
 The standard corporate-blog construction: "It's not just a feature, it's a way of thinking." Also "Not only... but also".
 **PT-BR:** "não é apenas X, é Y", "mais do que X, é Y".
 It also shows up as a clipped tail instead of a clause: "The options come from the selected item, no guessing." → "The options come from the selected item, so the user doesn't have to guess."
 
-### 10. Forced groups of three
+### 8. Forced groups of three
 
 Parallel triplets with identical rhythm: "fast, cheap, simple"; "Short. Direct. Clear."; "inovação, inspiração e insights".
 Keep the triple when reality has three items (three models, three environments). Break it when it's decorative.
 
-### 11. Synonym cycling and repeated sentence openings
+### 9. Synonym cycling and repeated sentence openings
 
 **Problem:** the model handles repetition by rule rather than by ear. It renames the same subject every sentence, or starts five sentences with the same subject.
 **Before:** "The protagonist faces obstacles. The main character must adapt. The central figure eventually wins."
@@ -151,25 +135,21 @@ Keep the triple when reality has three items (three models, three environments).
 
 Fix the repeated *pattern*, not the repeated word. The surviving sentence may still open with the same subject.
 
-### 12. False "from X to Y" ranges
+### 10. False "from X to Y" ranges
 
 "From the Big Bang to the cosmic web, from stellar birth to dark matter." X and Y don't form a range; they're just two items with a preposition between them.
 **PT-BR:** "de X a Y" com a mesma função decorativa.
 **Fix:** list the items plainly.
 
-### 13. Passive voice and missing subjects
+### 11. Passive voice and missing subjects
 
 **Before:** "No configuration file needed. Results are preserved automatically."
 **After:** "You don't need a config file. The system saves results automatically."
 Use active voice when it makes the actor visible. Passive is fine when the actor is genuinely irrelevant.
 
-### 14. Hyphen pileups (mostly EN)
-
-data-driven, cross-functional, client-facing, end-to-end, real-time, long-term, high-quality. Keep the hyphen before a noun ("a high-quality report"), drop it after ("the report is high quality"). Not an issue in PT-BR or ES.
-
 ## Format tells
 
-### 15. Em-dashes
+### 12. Em-dashes
 
 **Rule:** zero em-dashes (`—`) or en-dashes (`–`) in the output, unless the writer's sample uses them. Replace with a comma, period, colon, or parentheses, or rewrite the sentence. Also catch spaced dashes (` — `) and double hyphens (` -- `) used as dashes, and decorative ones in lists (`- item — explanation`).
 **Before:** "The term is promoted by institutions—not by the people—even in official documents."
@@ -177,56 +157,52 @@ data-driven, cross-functional, client-facing, end-to-end, real-time, long-term, 
 
 Search the final text for `—` and `–` before returning it.
 
-### 16. Headers with emoji
+### 13. Headers with emoji
 
 `## 🎯 Goal`, `### ⚡ Action`. Also emoji as bullet decoration. Cut them unless the user uses emoji throughout the rest of the document or vault.
 
-### 17. Meta-numbered headers
+### 14. Meta-numbered headers
 
 "Level 1", "Step 3", "Stage 2", "Fase 1", when there's no real curriculum or sequence behind the numbering.
 
-### 18. Serial bold lead-ins and bold sprinkling
+### 15. Serial bold lead-ins and bold sprinkling
 
 `**X.** explanation. **Y.** explanation.` in a row, especially as bullets. Also inline bold scattered across a paragraph with no clear reason.
 **Before:** "It combines **OKRs**, **KPIs**, and tools like the **Business Model Canvas**."
 **After:** "It combines OKRs, KPIs, and tools like the Business Model Canvas."
 
-### 19. Title case in headings
+### 16. Title case in headings
 
 `## Strategic Negotiations And Global Partnerships` → `## Strategic negotiations and global partnerships`. In PT-BR and ES, sentence case is the norm anyway, so title case is a strong tell.
 
-### 20. Curly quotes
-
-Straight quotes when the writer or the target format uses them. Weak signal on its own (macOS, Word, and Google Docs auto-curl), so only act on it alongside other tells or in code-adjacent documents.
-
-### 21. Decorative horizontal rules
+### 17. Decorative horizontal rules
 
 `---` between every section, especially right next to a header that already breaks the page. Keep the rule only when the content genuinely shifts (implementation notes to appendix). Cut it when it just decorates a section transition. Loudest in Notion and other apps that already render section breaks.
 
-### 22. Symmetric tables
+### 18. Symmetric tables
 
 Tables that exist to create visual parallelism between two concepts without carrying real information. If every cell is a rephrasing of the header, it's decoration.
 
 ## Chatbot residue
 
-### 23. Chatbot text left in the answer
+### 19. Chatbot text left in the answer
 
 "I hope this helps", "Certainly!", "Here's a...", "Would you like me to expand?", "Let me know if...", "Espero que ajude", "Quer que eu detalhe?".
 
-### 24. Knowledge-cutoff disclaimers and speculative gap-fill
+### 20. Knowledge-cutoff disclaimers and speculative gap-fill
 
 **Watch for:** as of my last update, while specific details are limited, based on available information, not publicly available, maintains a low profile, likely began, it is believed that.
 **Problem:** the model admits it found nothing, then fills the gap with a plausible guess presented as fact.
 **Before:** "Details about the founding are not well documented, but it appears to have been established in the 1990s."
 **After:** "The founding date isn't documented in the available sources." Or cut the sentence.
 
-### 25. Sycophancy
+### 21. Sycophancy
 
 "Great question!", "You're absolutely right", "That's an excellent point", "Ótima pergunta!". Cut the praise, keep the answer.
 
 ## Rhetoric and filler
 
-### 26. Filler phrases
+### 22. Filler phrases
 
 - "in order to achieve this" → "to achieve this"
 - "due to the fact that" → "because"
@@ -235,60 +211,60 @@ Tables that exist to create visual parallelism between two concepts without carr
 - "the system has the ability to process" → "the system can process"
 - PT-BR: "no sentido de", "de forma a", "é importante ressaltar que", "no que diz respeito a", "tendo em vista que".
 
-### 27. Stacked hedging
+### 23. Stacked hedging
 
 "perhaps", "maybe", "it's possible that", "could potentially", "might arguably", piled until nothing is claimed. Keep a qualifier the source supports. Cut the ones that only patch an earlier overstatement.
 
-### 28. Generic positive endings
+### 24. Generic positive endings
 
 "The future looks bright." "Exciting times ahead." "A step in the right direction." "O futuro é promissor." "Veio para ficar."
 **Fix:** end on the last concrete fact. If the source states real plans, use those.
 
-### 29. Aphoristic closers and tweetable quotables
+### 25. Aphoristic closers and tweetable quotables
 
 A short punchline closing a section ("It's not just a feature. It's a way of thinking."), or a one-line paragraph isolated mid-text to be quotable. Replace with the specific claim it was standing in for.
 
-### 30. Rhythmic jingle prose
+### 26. Rhythmic jingle prose
 
 Sentences in syntactic parallelism that read like slogans. Break the parallelism, vary the length.
 
-### 31. Announcing instead of stating
+### 27. Announcing instead of stating
 
 **Watch for:** "Let's dive in", "let's break this down", "here's what you need to know", "in this article we'll explore", "as we saw above", "before we continue", "without further ado". Section names like "The catch", "The secret", "The twist", "O detalhe que importa".
 **PT-BR:** "vamos mergulhar", "bora lá", "sem mais delongas", "o que você precisa saber", "vamos por partes".
 Also the casual register of the same move: "one thing that bit me here, pay attention".
 **Fix:** delete the announcement and state the point. Trust the reader.
 
-### 32. A heading repeated in the first sentence
+### 28. A heading repeated in the first sentence
 
 A header followed by a one-line paragraph that only restates it, before the real content starts. Cut the restatement.
 
-### 33. Forced punchlines and dramatic fragments
+### 29. Forced punchlines and dramatic fragments
 
 "Then it arrived. No preference for symmetry. No nostalgia. The old rules were gone." One short sentence adds emphasis. A row of them feels staged.
 
-### 34. Formulaic sayings and decorative equations
+### 30. Formulaic sayings and decorative equations
 
 "X is the language of Y", "X is the new Y", "X becomes a trap", "the currency of", "the architecture of". Also textual equations ("Skill = post-it for the agent").
 **PT-BR:** "X é o novo Y", "X é a linguagem de Y", "no fim das contas, X é sobre Y".
 **Fix:** state the specific claim the saying was compressing.
 
-### 35. Pretending to reveal a deeper truth
+### 31. Pretending to reveal a deeper truth
 
 "The real question is", "at its core", "what really matters", "fundamentally", "the heart of the matter", "no fundo", "o cerne da questão", "a verdadeira questão é".
 **Fix:** drop the frame, keep the claim.
 
-### 36. Fake-candid openings
+### 32. Fake-candid openings
 
 "Honestly?", "Look,", "Here's the thing", "Let's be honest", "Real talk", "Olha,", "Sinceramente?", "A real é que", used as a staged pause before an ordinary point. The tell is the standalone theatrical opener, not the word itself. "Honestly" mid-sentence is normal speech.
 
-### 37. Answering objections nobody raised
+### 33. Answering objections nobody raised
 
 **Watch for:** "This isn't really about...", "I'm not saying...", "To be clear,", "Don't get me wrong", "You could frame it differently, but", "Não que isso signifique", "Longe de mim dizer que".
 **Problem:** a defense against an objection that appears nowhere in the text, usually a leftover from an earlier draft.
 **Fix:** cut the defense. If it contains a real claim, state that claim directly. Keep an objection that names its source or gets a full answer.
 
-### 38. Rejecting fake alternatives
+### 34. Rejecting fake alternatives
 
 **Watch for:** "A tempting approach would be", "One might be tempted to", "An obvious solution would be", "You might think... but", "Uma opção tentadora seria".
 **Problem:** an option no reader would consider, introduced, dismissed in a clause, and never mentioned again.
@@ -296,12 +272,6 @@ A header followed by a one-line paragraph that only restates it, before the real
 **After:** "Tokens rotate every 24 hours, in place, and clients refresh transparently."
 
 One rejected option can be legitimate in a design doc. Several short unrelated rejections is the tell.
-
-### 39. Writing about the previous version
-
-Documentation and code comments should describe current behavior. Mention the old version only in changelogs, release notes, and migration guides.
-**Before:** "This function was added to replace the previous approach, which caused O(n²) performance."
-**After:** "This function uses a hash map for O(1) lookups."
 
 ## Check for false positives
 
@@ -312,7 +282,7 @@ None of these is evidence by itself:
 - **Clean grammar and consistent style.** Many people write well or have editors. Polish is not a tell.
 - **Mixed casual and formal register.** Often just the writer's field or age.
 - **Dry, bland prose.** AI has *specific* tells. Dullness without them is only dullness.
-- **Formal vocabulary in general.** Section 7 lists particular overused words. Don't simplify every formal word you see.
+- **Formal vocabulary in general.** Section 5 lists particular overused words. Don't simplify every formal word you see.
 - **Isolated connectors.** One "however" or "moreover" is nothing. The tell is the pile.
 - **Curly quotes alone.** Most editors auto-curl by default.
 - **Em-dashes alone.** Plenty of journalists use them constantly. They count as evidence only next to formulaic rhythm. (The zero-dash output rule is a style choice for the rewrite, not proof the source was AI.)

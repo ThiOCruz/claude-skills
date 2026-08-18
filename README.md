@@ -2,7 +2,7 @@
 
 A portable agent skill that rewrites LLM-generated text to strip AI-writing tells while preserving factual content and protected regions (frontmatter, code blocks, wikilinks, URLs). Works in EN, PT-BR, and ES, matching the source language.
 
-It catalogs 39 tells across five groups: content (inflated importance, name-dropping, sales language, vague sources), language (overused words, forced triples, false ranges), format (em-dashes, emoji headers, bold lead-ins, decorative rules), chatbot residue (leftover pleasantries, cutoff disclaimers, sycophancy), and rhetoric (aphoristic closers, staged candor, objections nobody raised).
+It catalogs 34 tells across five groups: content (inflated importance, sales language, vague sources), language (overused words, forced triples, false ranges), format (em-dashes, emoji headers, bold lead-ins, decorative rules), chatbot residue (leftover pleasantries, cutoff disclaimers, sycophancy), and rhetoric (aphoristic closers, staged candor, objections nobody raised).
 
 Two guardrails keep the rewrite honest:
 
